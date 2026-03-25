@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Birthday Surprise 🎉</title>
+<style>
+body {
+  margin:0;
+  font-family: Arial, sans-serif;
+  background:#121212;
+  color:white;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  min-height:100vh;
+}
+.container {
+  width:90%;
+  max-width:550px;
+  text-align:center;
+}
+input, button {
+  width:80%;
+  padding:12px;
+  margin:10px;
+  border-radius:10px;
+  border:none;
+}
+button {
+  background:#2563eb;
+  color:white;
+  cursor:pointer;
+  font-weight:bold;
+}
+.hidden { display:none; }
+img {
+  width:140px;
+  height:140px;
+  object-fit:cover;
+  border-radius:12px;
+}
+.card {
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  background: rgba(255,255,255,0.05);
+  padding:15px;
+  margin:15px;
+  border-radius:12px;
+  backdrop-filter: blur(8px);
+}
+p { line-height:1.5; }
+</style>
+</head>
+<body>
+
+<div class="container">
+
+<!-- PAGE 1: Intro -->
+<div id="p1">
+<h2>👋 Hello!</h2>
+<p>Start check out this little surprise…</p>
+<p>First things first — what’s your name?</p>
+<input id="name" placeholder="Type your name">
+<br>
+<button onclick="next1()">Continue</button>
+</div>
+
+<!-- PAGE 2: Intro catch line -->
+<div id="p2" class="hidden">
+<h2 id="intro"></h2>
+<button onclick="startInterview()">Let’s Begin!</button>
+</div>
+
+<!-- PAGE 3: Step-by-step Interview -->
+<div id="p3" class="hidden">
+<h2 id="question"></h2>
+<input id="answer" placeholder="Type your answer">
+<br>
+<button onclick="nextQuestion()">Next</button>
+</div>
+
+<!-- PAGE 4: Formula 1 License -->
+<div id="p4" class="hidden">
+<h2>🏎️ Ility Formula 1 Driver’s Licence</h2>
+<div class="card">
+<img src="https://img.sanishtech.com/u/4fd650128d4cf61f491cdde2b1734848.jpeg" alt="License Photo">
+<p id="license"></p>
+</div>
+<button onclick="raceIntro()">Proceed to Race 🏁</button>
+</div>
+
+<!-- PAGE 5: Race Text -->
+<div id="p5" class="hidden">
+<h2>🏁 Race Mode</h2>
+<p id="race"></p>
+<button onclick="raceNext()">Next</button>
+</div>
+
+<!-- PAGE 6: Grand Winner -->
+<div id="p6" class="hidden">
+<h2>🏆 GRAND WINNER</h2>
+<img src="https://img.sanishtech.com/u/fefe6e864ca2c447f159eed1576a6bfe.jpeg" style="width:100%; height:auto; border-radius:12px;">
+<button onclick="music()">Continue</button>
+</div>
+
+<!-- PAGE 7: Music -->
+<div id="p7" class="hidden">
+<h2>🎧 Start your day right</h2>
+<p>Time to play your favorite track and feel like a legend 😏</p>
+<button onclick="playSong()">Play 🎶</button>
+<button onclick="final()">Next</button>
+</div>
+
+<!-- PAGE 8: Final Birthday Message -->
+<div id="p8" class="hidden">
+<h2>❤️ Happy Birthday, Astachiko!</h2>
+<img src="https://img.sanishtech.com/u/7d4a0fabd58c04e201ecd122aef64474.jpeg" style="width:100%; height:auto; border-radius:12px;">
+<p style="margin-top:15px; font-size:16px; line-height:1.5;">
+I really hope you’ll have an amazing day filled with laughter, good vibes, and all the little things that make you happiest.  
+I spent the last five hours making this little surprise for you, so please forgive me if it’s a bit messy — coding isn’t exactly my superpower 😅.<br><br>
+But I really hope you get all your heart’s desires and yeah…  
+May you always have good health, endless fun, and every success life has to offer.  
+I really hope you enjoy this — it comes straight from the heart.  
+Wishing you the absolute best today and always! ❤️
+</p>
+<button onclick="surprise()">Last Surprise 👀</button>
+</div>
+
+<!-- PAGE 9: Last Surprise -->
+<div id="p9" class="hidden">
+<img src="https://img.sanishtech.com/u/1f827ad255b85050ea02ec582a40c51a.jpeg" style="width:100%; height:100vh; object-fit:cover;">
+<div style="position:absolute; bottom:40px; right:30px; font-size:26px; color:white;">
+You’re never escaping this 😏
+</div>
+</div>
+
+</div>
+
+<script>
+// ========== GLOBAL VARS ==========
+let name;
+let questions = [
+"What is your height? (don’t lie)",
+"Your age?",
+"Your weight?",
+"Occupation?",
+"Your hobby?",
+"One talent?",
+"Favorite person?"
+];
+let answers = [];
+let i = 0;
+
+// ======= PAGE NAVIGATION =======
+function next1(){
+  name = document.getElementById("name").value;
+  if(!name){ alert("Please enter your name 😏"); return; }
+  document.getElementById("p1").classList.add("hidden");
+  document.getElementById("p2").classList.remove("hidden");
+  document.getElementById("intro").innerHTML =
+  `Ahhh so it’s you 😏<br>Birthday boy spotted… turning 19 already? Grandpa in the making 👴💀`;
+}
+
+function startInterview(){
+  document.getElementById("p2").classList.add("hidden");
+  document.getElementById("p3").classList.remove("hidden");
+  document.getElementById("question").innerText = questions[i];
+}
+
+function nextQuestion(){
+  let ans = document.getElementById("answer").value;
+  if(!ans){ alert("Please answer 😏"); return; }
+  answers.push(ans);
+  document.getElementById("answer").value = "";
+  i++;
+  if(i<questions.length){
+    document.getElementById("question").innerText = questions[i];
+  } else {
+    showLicense();
+  }
+}
+
+// ===== LICENSE =====
+function showLicense(){
+  document.getElementById("p3").classList.add("hidden");
+  document.getElementById("p4").classList.remove("hidden");
+
+  document.getElementById("license").innerHTML =
+    `Owner: ${name}<br>` +
+    `Age: ${answers[1]}<br>` +
+    `Height: ${answers[0]}<br>` +
+    `Weight: ${answers[2]}<br>` +
+    `Occupation: ${answers[3]}<br>` +
+    `Hobby: ${answers[4]}<br>` +
+    `Talent: ${answers[5]}<br>` +
+    `Favorite Person: ${answers[6]}<br>` +
+    `Status: Certified Formula 1 Driver 🏎️`;
+}
+
+// ===== RACE =====
+function raceIntro(){
+  document.getElementById("p4").classList.add("hidden");
+  document.getElementById("p5").classList.remove("hidden");
+  document.getElementById("race").innerText =
+  "Starting the race… but honestly, I’m not skilled enough to code a real game 😭\nJust enjoy the chaos!";
+}
+
+function raceNext(){
+  document.getElementById("race").innerText =
+  "You survived all laps, dodged wild obstacles, and somehow… WINNER 🏆";
+  setTimeout(()=>{
+    document.getElementById("p5").classList.add("hidden");
+    document.getElementById("p6").classList.remove("hidden");
+  },1500);
+}
+
+// ===== MUSIC =====
+function music(){
+  document.getElementById("p6").classList.add("hidden");
+  document.getElementById("p7").classList.remove("hidden");
+}
+
+function playSong(){
+  window.open("https://youtu.be/xBPC6sn_Piw?si=IlQDkJ8ToqPbFGce");
+}
+
+// ===== FINAL MESSAGE =====
+function final(){
+  document.getElementById("p7").classList.add("hidden");
+  document.getElementById("p8").classList.remove("hidden");
+}
+
+// ===== LAST SURPRISE =====
+function surprise(){
+  document.getElementById("p8").classList.add("hidden");
+  document.getElementById("p9").classList.remove("hidden");
+}
+</script>
+
+</body>
+</html>
